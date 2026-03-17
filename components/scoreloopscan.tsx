@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 function normalizeInput(raw: string) {
   const s = raw.trim();
@@ -62,7 +63,7 @@ export default function ScoreLoopScan({
             {label}
           </div>
           <div className="text-[10px] text-slate-600 dark:text-slate-400">
-            Homepage-only • No crawling
+            Multi-page SEO audit with technical and on-page analysis
           </div>
         </div>
 
@@ -70,7 +71,13 @@ export default function ScoreLoopScan({
           {caption}
         </div>
 
-        <div className="mt-3 flex gap-2">
+        <form
+          className="mt-3 flex gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (canSubmit) runScan();
+          }}
+        >
           <input
             value={url}
             onChange={(e) => setUrl(e.target.value)}
@@ -78,14 +85,13 @@ export default function ScoreLoopScan({
             className="w-full rounded-lg border border-slate-200 bg-white/80 px-3 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-slate-200 dark:border-slate-700 dark:bg-slate-900/30 dark:text-white dark:placeholder:text-slate-500 dark:focus:ring-slate-700"
           />
           <button
-            type="button"
-            onClick={runScan}
+            type="submit"
             disabled={!canSubmit}
             className="rounded-lg px-3 py-2 text-sm font-medium border border-slate-200 bg-white/80 text-slate-900 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900/30 dark:text-white"
           >
             {loading ? "Scanning…" : "Scan"}
           </button>
-        </div>
+        </form>
 
         {error && (
           <div className="mt-2 text-xs text-rose-700 dark:text-rose-300">
@@ -95,9 +101,10 @@ export default function ScoreLoopScan({
       </div>
 
       <div className="mt-3 text-[11px] text-slate-600 dark:text-slate-400">
-        {loading ? "Fetching HTML + running checks…" : "Runs real technical & on-page checks."}
+        {loading
+          ? "Fetching HTML + running checks…"
+          : "Runs real technical & on-page checks."}
       </div>
     </div>
   );
 }
-
