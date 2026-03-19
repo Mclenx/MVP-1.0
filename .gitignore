@@ -32,9 +32,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+.env
 
 # vercel
 .vercel
+.turbo
 
 # typescript
 *.tsbuildinfo
@@ -42,3 +44,12 @@ next-env.d.ts
 .env.local
 *.db
 *.sqlite
+
+# prisma
+prisma/*.db
+prisma/*.db-journal
+node_modules/.prisma
+
+# local misc
+*.log
+*.local
